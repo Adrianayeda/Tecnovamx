@@ -2510,7 +2510,7 @@
       foto_general: state.cameraImage || state.employeeEdit?.foto_general || '',
       foto_rostro: state.employeeEdit?.foto_rostro || '',
       resultado_ia: (state.employeeIa?.resultado || state.employeeEdit?.resultado_ia || ''),
-      confianza: (state.employeeIa?.confianza || state.employeeEdit?.confianza ?? ''),
+      confianza: (state.employeeIa?.confianza || state.employeeEdit?.confianza || ''),
       face_descriptor: state.faceDescriptor || null
     };
   }

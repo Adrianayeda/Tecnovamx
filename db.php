@@ -7,6 +7,7 @@ const DB_HOST = 'localhost';
 const DB_NAME = 'sistema_nfc';
 const DB_USER = 'root';
 const DB_PASS = '';
+const DB_SOCK = '/home/runner/mysql-run/mysql.sock';
 const RUNTIME_DIR = __DIR__ . DIRECTORY_SEPARATOR . 'runtime';
 const CURRENT_UID_FILE = RUNTIME_DIR . DIRECTORY_SEPARATOR . 'current_uid.json';
 const CAPTURES_DIR = __DIR__ . DIRECTORY_SEPARATOR . 'captures';
@@ -19,7 +20,7 @@ function db(): mysqli
         return $connection;
     }
 
-    $connection = new mysqli(DB_HOST, DB_USER, DB_PASS, DB_NAME);
+    $connection = new mysqli(DB_HOST, DB_USER, DB_PASS, DB_NAME, 0, DB_SOCK);
     $connection->set_charset('utf8mb4');
 
     return $connection;

@@ -1,4 +1,4 @@
-modules = ["python-3.11", "php-8.2"]
+modules = ["python-3.11", "php-8.2", "nodejs-20"]
 [nix]
 channel = "stable-25_05"
 
@@ -21,13 +21,18 @@ args = "Start application"
 name = "Start application"
 author = "agent"
 
-[[workflows.workflow.tasks]]
-task = "shell.exec"
-args = "php -S 0.0.0.0:5000"
-waitForPort = 5000
-
 [workflows.workflow.metadata]
 outputType = "webview"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "bash start.sh"
+waitForPort = 5000
+
+[[ports]]
+localPort = 3306
+externalPort = 3002
+exposeLocalhost = true
 
 [[ports]]
 localPort = 5000
