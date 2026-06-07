@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import * as faceapi from "face-api.js";
-import { useListPeople } from "@workspace/api-client-react";
+import { useListPeople } from "@/lib/api-client-react";
 import { User, ShieldAlert, Crosshair, UserPlus } from "lucide-react";
 import { Link } from "wouter";
 

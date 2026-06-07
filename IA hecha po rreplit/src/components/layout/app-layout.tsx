@@ -1,7 +1,7 @@
 import { Link, useLocation } from "wouter";
 import { ScanFace, Users, UserPlus, Settings, Activity } from "lucide-react";
 import { useFaceApi } from "@/lib/face-api-context";
-import { useGetPeopleStats } from "@workspace/api-client-react";
+import { useGetPeopleStats } from "@/lib/api-client-react";
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();

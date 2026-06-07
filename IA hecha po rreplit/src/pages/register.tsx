@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import * as faceapi from "face-api.js";
-import { useCreatePerson } from "@workspace/api-client-react";
+import { useCreatePerson } from "@/lib/api-client-react";
 import { Camera, UserPlus, Save, RotateCcw, AlertTriangle } from "lucide-react";
 import { useLocation } from "wouter";
 import { useQueryClient } from "@tanstack/react-query";

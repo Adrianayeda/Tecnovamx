@@ -30,6 +30,10 @@ args = "bash start.sh"
 waitForPort = 5000
 
 [[ports]]
+localPort = 3000
+externalPort = 3003
+
+[[ports]]
 localPort = 3306
 externalPort = 3002
 exposeLocalhost = true
@@ -37,3 +41,7 @@ exposeLocalhost = true
 [[ports]]
 localPort = 5000
 externalPort = 80
+
+[[ports]]
+localPort = 24082
+externalPort = 4200

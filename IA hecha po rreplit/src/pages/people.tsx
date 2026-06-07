@@ -1,4 +1,4 @@
-import { useListPeople, useDeletePerson } from "@workspace/api-client-react";
+import { useListPeople, useDeletePerson } from "@/lib/api-client-react";
 import { User, Trash2, Search, Users as UsersIcon } from "lucide-react";
 import { useState } from "react";
 import { format } from "date-fns";
