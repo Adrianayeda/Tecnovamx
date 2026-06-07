@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="es" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TECNOVA - Control Inteligente para Empresas</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body { height: 100%; margin: 0; }
+    body { font-family: 'Outfit', sans-serif; }
+    .glass { background: rgba(255,255,255,0.03); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.08); }
+    .glass-strong { background: rgba(255,255,255,0.06); backdrop-filter: blur(30px); border: 1px solid rgba(255,255,255,0.12); }
+    .glow-blue { box-shadow: 0 0 40px rgba(0,163,255,0.15); }
+    .glow-cyan { box-shadow: 0 0 30px rgba(0,255,255,0.1); }
+    .gradient-text { background: linear-gradient(135deg, #00a3ff, #00ffff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .btn-primary { background: linear-gradient(135deg, #0077ff, #00c8ff); transition: all 0.3s; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,163,255,0.4); }
+    .btn-secondary { border: 1px solid rgba(255,255,255,0.2); transition: all 0.3s; }
+    .btn-secondary:hover { background: rgba(255,255,255,0.05); border-color: rgba(0,163,255,0.5); }
+    .card-hover { transition: all 0.4s; }
+    .card-hover:hover { transform: translateY(-4px); border-color: rgba(0,163,255,0.3); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+    .placeholder-img { background: linear-gradient(135deg, rgba(0,163,255,0.1), rgba(0,255,255,0.05)); border: 1px dashed rgba(0,163,255,0.3); display: flex; align-items: center; justify-content: center; color: rgba(0,163,255,0.6); font-size: 0.85rem; border-radius: 12px; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-in { animation: fadeUp 0.8s ease forwards; }
+    .delay-1 { animation-delay: 0.1s; opacity: 0; }
+    .delay-2 { animation-delay: 0.2s; opacity: 0; }
+    .delay-3 { animation-delay: 0.3s; opacity: 0; }
+    .delay-4 { animation-delay: 0.4s; opacity: 0; }
+    .delay-5 { animation-delay: 0.5s; opacity: 0; }
+    .delay-6 { animation-delay: 0.6s; opacity: 0; }
+    .plan-recommended { border: 2px solid #00a3ff; position: relative; }
+    .plan-recommended::before { content: 'RECOMENDADO'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, #0077ff, #00c8ff); padding: 4px 16px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; letter-spacing: 1px; }
+    .counter { font-variant-numeric: tabular-nums; }
+    .bg-grid { background-image: radial-gradient(rgba(0,163,255,0.06) 1px, transparent 1px); background-size: 40px 40px; }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ <script src="/_sdk/telemetry_sdk.js"></script></head>
+ <body class="h-full bg-[#0a0a0f] text-white overflow-auto">
+  <div class="w-full h-full overflow-auto bg-grid"><!-- NAV -->
+   <nav class="fixed top-0 left-0 right-0 z-50 glass">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 py-3 md:py-4 flex items-center justify-between">
+     <div class="flex items-center gap-1 md:gap-2">
+      <div class="w-6 md:w-8 h-6 md:h-8 rounded-lg bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center font-bold text-xs md:text-sm">
+       T
+      </div><span class="font-bold text-sm md:text-lg tracking-tight">TECNOVA</span>
+     </div>
+     <div class="hidden md:flex items-center gap-8 text-sm text-gray-400"><a href="#soluciones" class="hover:text-white transition">Soluciones</a> <a href="#inventario" class="hover:text-white transition">Inventario</a> <a href="#seguridad" class="hover:text-white transition">Seguridad</a> <a href="#planes" class="hover:text-white transition">Planes</a> <a href="#contacto" class="hover:text-white transition">Contacto</a>
+     </div><a href="#contacto" class="btn-primary px-3 md:px-5 py-2 rounded-full text-xs md:text-sm font-medium">Demo</a>
+    </div>
+   </nav><!-- HERO -->
+   <section class="pt-24 md:pt-32 pb-12 md:pb-20 px-4 md:px-6">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-8 md:gap-12 items-center">
+     <div class="animate-in">
+      <div class="placeholder-img w-12 md:w-16 h-12 md:h-16 mb-4 md:mb-6 text-xs">
+       [IMG_LOGO]
+      </div>
+      <h1 id="hero-title" class="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-900 tracking-tight mb-3 md:mb-4">TECNOVA</h1>
+      <p id="hero-subtitle" class="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-300 mb-3 md:mb-4 leading-relaxed">Controla tu inventario, protege tus activos y supervisa tu empresa desde una sola plataforma.</p>
+      <p class="text-sm md:text-base text-gray-500 mb-6 md:mb-8 max-w-lg">Tecnova ayuda a empresas a reducir pérdidas, controlar productos, administrar herramientas y monitorear movimientos en tiempo real.</p>
+      <div class="flex flex-col sm:flex-row flex-wrap gap-3 md:gap-4"><a href="#contacto" id="cta-btn" class="btn-primary px-6 md:px-8 py-2.5 md:py-3 rounded-full font-semibold text-sm md:text-base text-center">Solicitar Demo</a> <a href="#soluciones" class="btn-secondary px-6 md:px-8 py-2.5 md:py-3 rounded-full font-medium text-sm md:text-base text-center">Conocer Tecnova</a>
+      </div>
+     </div>
+     <div class="animate-in delay-2">
+      <div class="placeholder-img w-full h-48 sm:h-64 md:h-80 lg:h-96">
+       [IMG_HERO]
+      </div>
+     </div>
+    </div>
+   </section><!-- PROBLEMA -->
+   <section class="py-12 md:py-20 px-4 md:px-6">
+    <div class="max-w-7xl mx-auto">
+     <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-center mb-8 md:mb-14">¿Tu empresa enfrenta alguno de <span class="gradient-text">estos problemas</span>?</h2>
+     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-4">
+      <div class="glass card-hover rounded-lg md:rounded-xl p-3 md:p-4">
+       <i data-lucide="package-x" class="w-5 md:w-6 h-5 md:h-6 text-red-400 mb-2"></i>
+       <h3 class="font-semibold text-xs md:text-sm mb-0.5">Productos desaparecidos</h3>
+       <p class="text-xs text-gray-500">Pérdidas sin explicación.</p>
+      </div>
+      <div class="glass card-hover rounded-lg md:rounded-xl p-3 md:p-4">
+       <i data-lucide="wrench" class="w-5 md:w-6 h-5 md:h-6 text-orange-400 mb-2"></i>
+       <h3 class="font-semibold text-xs md:text-sm mb-0.5">Herramientas extraviadas</h3>
+       <p class="text-xs text-gray-500">Sin registro de uso.</p>
+      </div>
+      <div class="glass card-hover rounded-lg md:rounded-xl p-3 md:p-4">
+       <i data-lucide="clipboard-list" class="w-5 md:w-6 h-5 md:h-6 text-yellow-400 mb-2"></i>
+       <h3 class="font-semibold text-xs md:text-sm mb-0.5">Inventarios desactualizados</h3>
+       <p class="text-xs text-gray-500">Datos inexactos.</p>
+      </div>
+      <div class="glass card-hover rounded-lg md:rounded-xl p-3 md:p-4">
+       <i data-lucide="lock" class="w-5 md:w-6 h-5 md:h-6 text-purple-400 mb-2"></i>
+       <h3 class="font-semibold text-xs md:text-sm mb-0.5">Falta de control de accesos</h3>
+       <p class="text-xs text-gray-500">Sin seguimiento.</p>
+      </div>
+      <div class="glass card-hover rounded-lg md:rounded-xl p-3 md:p-4">
+       <i data-lucide="trending-down" class="w-5 md:w-6 h-5 md:h-6 text-red-500 mb-2"></i>
+       <h3 class="font-semibold text-xs md:text-sm mb-0.5">Pérdidas económicas</h3>
+       <p class="text-xs text-gray-500">Mes a mes.</p>
+      </div>
+      <div class="glass card-hover rounded-lg md:rounded-xl p-3 md:p-4">
+       <i data-lucide="camera-off" class="w-5 md:w-6 h-5 md:h-6 text-gray-400 mb-2"></i>
+       <h3 class="font-semibold text-xs md:text-sm mb-0.5">Falta de evidencia</h3>
+       <p class="text-xs text-gray-500">Sin pruebas.</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- SOLUCIÓN -->
+   <section id="soluciones" class="py-12 md:py-20 px-4 md:px-6">
+    <div class="max-w-4xl mx-auto text-center">
+     <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 md:mb-4"><span class="gradient-text">Tecnova</span> trabaja por ti</h2>
+     <p class="text-sm md:text-base text-gray-400 mb-8 md:mb-12 max-w-2xl mx-auto">Automatiza el control de productos, herramientas y personal para que siempre sepas qué sucede dentro de tu negocio.</p>
+     <div class="grid sm:grid-cols-2 gap-2 md:gap-3 text-left max-w-2xl mx-auto">
+      <div class="flex items-center gap-2 glass rounded-lg p-2 md:p-3">
+       <i data-lucide="check-circle" class="w-4 h-4 text-cyan-400 shrink-0"></i><span class="text-xs md:text-sm">Inventario actualizado</span>
+      </div>
+      <div class="flex items-center gap-2 glass rounded-lg p-2 md:p-3">
+       <i data-lucide="check-circle" class="w-4 h-4 text-cyan-400 shrink-0"></i><span class="text-xs md:text-sm">Registro de movimientos</span>
+      </div>
+      <div class="flex items-center gap-2 glass rounded-lg p-2 md:p-3">
+       <i data-lucide="check-circle" class="w-4 h-4 text-cyan-400 shrink-0"></i><span class="text-xs md:text-sm">Evidencia automática</span>
+      </div>
+      <div class="flex items-center gap-2 glass rounded-lg p-2 md:p-3">
+       <i data-lucide="check-circle" class="w-4 h-4 text-cyan-400 shrink-0"></i><span class="text-xs md:text-sm">Historial completo</span>
+      </div>
+      <div class="flex items-center gap-2 glass rounded-lg p-2 md:p-3">
+       <i data-lucide="check-circle" class="w-4 h-4 text-cyan-400 shrink-0"></i><span class="text-xs md:text-sm">Reportes PDF y Excel</span>
+      </div>
+      <div class="flex items-center gap-2 glass rounded-lg p-2 md:p-3">
+       <i data-lucide="check-circle" class="w-4 h-4 text-cyan-400 shrink-0"></i><span class="text-xs md:text-sm">Alertas en tiempo real</span>
+      </div>
+     </div>
+    </div>
+   </section><!-- INVENTARIO -->
+   <section id="inventario" class="py-12 md:py-20 px-4 md:px-6">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-6 md:gap-12 items-center">
+     <div class="placeholder-img w-full h-48 sm:h-60 md:h-72">
+      [IMG_INVENTARIO]
+     </div>
+     <div>
+      <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 md:mb-4">Inventario <span class="gradient-text">Inteligente</span></h2>
+      <p class="text-sm md:text-base text-gray-400 mb-6 md:mb-8">Conoce exactamente cuántos productos tienes, dónde están y quién los utilizó.</p>
+      <div class="space-y-3 md:space-y-4">
+       <div class="flex items-center gap-2 md:gap-3">
+        <i data-lucide="box" class="w-4 md:w-5 h-4 md:h-5 text-blue-400"></i><span class="text-sm md:text-base">Control de existencias</span>
+       </div>
+       <div class="flex items-center gap-2 md:gap-3">
+        <i data-lucide="history" class="w-4 md:w-5 h-4 md:h-5 text-blue-400"></i><span class="text-sm md:text-base">Historial de movimientos</span>
+       </div>
+       <div class="flex items-center gap-2 md:gap-3">
+        <i data-lucide="user-check" class="w-4 md:w-5 h-4 md:h-5 text-blue-400"></i><span class="text-sm md:text-base">Registro de responsables</span>
+       </div>
+       <div class="flex items-center gap-2 md:gap-3">
+        <i data-lucide="calculator" class="w-4 md:w-5 h-4 md:h-5 text-blue-400"></i><span class="text-sm md:text-base">Valorización automática</span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- SEGURIDAD -->
+   <section id="seguridad" class="py-12 md:py-20 px-4 md:px-6">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-6 md:gap-12 items-center">
+     <div class="order-2 lg:order-1">
+      <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 md:mb-4">Protege tu <span class="gradient-text">negocio</span></h2>
+      <p class="text-sm md:text-base text-gray-400 mb-6 md:mb-8">Cuando ocurre un movimiento no autorizado, Tecnova registra el evento y genera evidencia automáticamente.</p>
+      <div class="space-y-3 md:space-y-4">
+       <div class="flex items-center gap-2 md:gap-3">
+        <i data-lucide="bell" class="w-4 md:w-5 h-4 md:h-5 text-cyan-400"></i><span class="text-sm md:text-base">Alertas automáticas</span>
+       </div>
+       <div class="flex items-center gap-2 md:gap-3">
+        <i data-lucide="file-text" class="w-4 md:w-5 h-4 md:h-5 text-cyan-400"></i><span class="text-sm md:text-base">Registro de incidentes</span>
+       </div>
+       <div class="flex items-center gap-2 md:gap-3">
+        <i data-lucide="camera" class="w-4 md:w-5 h-4 md:h-5 text-cyan-400"></i><span class="text-sm md:text-base">Evidencia fotográfica</span>
+       </div>
+       <div class="flex items-center gap-2 md:gap-3">
+        <i data-lucide="activity" class="w-4 md:w-5 h-4 md:h-5 text-cyan-400"></i><span class="text-sm md:text-base">Seguimiento de movimientos</span>
+       </div>
+      </div>
+     </div>
+     <div class="placeholder-img w-full h-48 sm:h-60 md:h-72 order-1 lg:order-2">
+      [IMG_SEGURIDAD]
+     </div>
+    </div>
+   </section><!-- IA -->
+   <section class="py-12 md:py-20 px-4 md:px-6">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-6 md:gap-12 items-center">
+     <div class="placeholder-img w-full h-48 sm:h-60 md:h-72">
+      [IMG_IA]
+     </div>
+     <div>
+      <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 md:mb-4">Inteligencia Artificial para <span class="gradient-text">mayor seguridad</span></h2>
+      <p class="text-sm md:text-base text-gray-400 mb-6 md:mb-8">Tecnova puede ayudar a identificar personas, registrar eventos y generar evidencia visual para facilitar investigaciones internas.</p>
+      <div class="space-y-3 md:space-y-4">
+       <div class="flex items-center gap-2 md:gap-3">
+        <i data-lucide="scan-face" class="w-4 md:w-5 h-4 md:h-5 text-purple-400"></i><span class="text-sm md:text-base">Identificación de personas</span>
+       </div>
+       <div class="flex items-center gap-2 md:gap-3">
+        <i data-lucide="radar" class="w-4 md:w-5 h-4 md:h-5 text-purple-400"></i><span class="text-sm md:text-base">Detección de movimientos</span>
+       </div>
+       <div class="flex items-center gap-2 md:gap-3">
+        <i data-lucide="bar-chart-2" class="w-4 md:w-5 h-4 md:h-5 text-purple-400"></i><span class="text-sm md:text-base">Análisis de eventos</span>
+       </div>
+       <div class="flex items-center gap-2 md:gap-3">
+        <i data-lucide="shield-check" class="w-4 md:w-5 h-4 md:h-5 text-purple-400"></i><span class="text-sm md:text-base">Mayor control empresarial</span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- DASHBOARD -->
+   <section class="py-12 md:py-20 px-4 md:px-6">
+    <div class="max-w-5xl mx-auto text-center">
+     <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 md:mb-4">Toda la información en <span class="gradient-text">un solo lugar</span></h2>
+     <p class="text-sm md:text-base text-gray-400 mb-8 md:mb-12">Panel de control diseñado para que tomes decisiones rápidas y precisas.</p>
+     <div class="placeholder-img w-full h-48 sm:h-60 md:h-80 mb-8 md:mb-10">
+      [IMG_DASHBOARD]
+     </div>
+     <div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
+      <div class="glass rounded-lg md:rounded-xl p-3 md:p-4 text-xs md:text-sm">
+       <i data-lucide="pie-chart" class="w-4 md:w-5 h-4 md:h-5 text-blue-400 mx-auto mb-2"></i>Gráficas
+      </div>
+      <div class="glass rounded-lg md:rounded-xl p-3 md:p-4 text-xs md:text-sm">
+       <i data-lucide="gauge" class="w-4 md:w-5 h-4 md:h-5 text-cyan-400 mx-auto mb-2"></i>Indicadores
+      </div>
+      <div class="glass rounded-lg md:rounded-xl p-3 md:p-4 text-xs md:text-sm">
+       <i data-lucide="file-bar-chart" class="w-4 md:w-5 h-4 md:h-5 text-green-400 mx-auto mb-2"></i>Reportes
+      </div>
+      <div class="glass rounded-lg md:rounded-xl p-3 md:p-4 text-xs md:text-sm">
+       <i data-lucide="bell-ring" class="w-4 md:w-5 h-4 md:h-5 text-yellow-400 mx-auto mb-2"></i>Alertas
+      </div>
+      <div class="glass rounded-lg md:rounded-xl p-3 md:p-4 text-xs md:text-sm">
+       <i data-lucide="arrow-right-left" class="w-4 md:w-5 h-4 md:h-5 text-purple-400 mx-auto mb-2"></i>Movimientos
+      </div>
+      <div class="glass rounded-lg md:rounded-xl p-3 md:p-4 text-xs md:text-sm">
+       <i data-lucide="package" class="w-4 md:w-5 h-4 md:h-5 text-orange-400 mx-auto mb-2"></i>Inventario
+      </div>
+     </div>
+    </div>
+   </section><!-- BENEFICIOS -->
+   <section class="py-12 md:py-20 px-4 md:px-6">
+    <div class="max-w-7xl mx-auto">
+     <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-center mb-8 md:mb-14">¿Por qué elegir <span class="gradient-text">Tecnova</span>?</h2>
+     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
+      <div class="glass-strong card-hover rounded-lg md:rounded-xl p-4 md:p-5 text-center">
+       <i data-lucide="shield" class="w-6 md:w-7 h-6 md:h-7 text-blue-400 mx-auto mb-2"></i>
+       <h3 class="font-semibold text-xs md:text-sm mb-1">Reduce pérdidas</h3>
+       <p class="text-xs text-gray-500">Previene robos.</p>
+      </div>
+      <div class="glass-strong card-hover rounded-lg md:rounded-xl p-4 md:p-5 text-center">
+       <i data-lucide="clock" class="w-6 md:w-7 h-6 md:h-7 text-cyan-400 mx-auto mb-2"></i>
+       <h3 class="font-semibold text-xs md:text-sm mb-1">Ahorra tiempo</h3>
+       <p class="text-xs text-gray-500">Automatiza procesos.</p>
+      </div>
+      <div class="glass-strong card-hover rounded-lg md:rounded-xl p-4 md:p-5 text-center">
+       <i data-lucide="settings" class="w-6 md:w-7 h-6 md:h-7 text-green-400 mx-auto mb-2"></i>
+       <h3 class="font-semibold text-xs md:text-sm mb-1">Mejora el control</h3>
+       <p class="text-xs text-gray-500">Sabe todo siempre.</p>
+      </div>
+      <div class="glass-strong card-hover rounded-lg md:rounded-xl p-4 md:p-5 text-center">
+       <i data-lucide="layers" class="w-6 md:w-7 h-6 md:h-7 text-purple-400 mx-auto mb-2"></i>
+       <h3 class="font-semibold text-xs md:text-sm mb-1">Centraliza info</h3>
+       <p class="text-xs text-gray-500">Todo en un lugar.</p>
+      </div>
+      <div class="glass-strong card-hover rounded-lg md:rounded-xl p-4 md:p-5 text-center">
+       <i data-lucide="camera" class="w-6 md:w-7 h-6 md:h-7 text-orange-400 mx-auto mb-2"></i>
+       <h3 class="font-semibold text-xs md:text-sm mb-1">Evidencia auto</h3>
+       <p class="text-xs text-gray-500">Registro visual.</p>
+      </div>
+      <div class="glass-strong card-hover rounded-lg md:rounded-xl p-4 md:p-5 text-center">
+       <i data-lucide="brain" class="w-6 md:w-7 h-6 md:h-7 text-pink-400 mx-auto mb-2"></i>
+       <h3 class="font-semibold text-xs md:text-sm mb-1">Mejores decisiones</h3>
+       <p class="text-xs text-gray-500">Datos reales.</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- PLANES -->
+   <section id="planes" class="py-12 md:py-20 px-4 md:px-6">
+    <div class="max-w-7xl mx-auto">
+     <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-center mb-8 md:mb-14">Planes para <span class="gradient-text">cada empresa</span></h2>
+     <div class="grid md:grid-cols-3 gap-3 md:gap-4 max-w-5xl mx-auto"><!-- Starter -->
+      <div class="glass card-hover rounded-lg md:rounded-xl p-4 md:p-5">
+       <h3 class="font-bold text-sm md:text-base mb-1">TECNOVA STARTER</h3>
+       <p class="text-xl md:text-2xl font-bold gradient-text mb-3 md:mb-4">GRATIS</p>
+       <ul class="space-y-1.5 md:space-y-2 text-xs text-gray-300 mb-4 md:mb-5">
+        <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3 h-3 text-cyan-400"></i>Inventario</li>
+        <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3 h-3 text-cyan-400"></i>Productos</li>
+        <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3 h-3 text-cyan-400"></i>Herramientas</li>
+        <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3 h-3 text-cyan-400"></i>Empleados</li>
+        <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3 h-3 text-cyan-400"></i>Reportes</li>
+        <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3 h-3 text-cyan-400"></i>1 empresa</li>
+       </ul><button class="w-full btn-secondary py-2 rounded-full font-medium text-xs md:text-sm">Comenzar</button>
+      </div><!-- Security -->
+      <div class="plan-recommended glass-strong glow-blue card-hover rounded-lg md:rounded-xl p-4 md:p-5">
+       <h3 class="font-bold text-sm md:text-base mb-1">TECNOVA SECURITY</h3>
+       <p class="text-xl md:text-2xl font-bold gradient-text mb-3 md:mb-4">PRO</p>
+       <ul class="space-y-1.5 md:space-y-2 text-xs text-gray-300 mb-4 md:mb-5">
+        <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3 h-3 text-cyan-400"></i>Todo Starter</li>
+        <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3 h-3 text-cyan-400"></i>Alertas auto</li>
+        <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3 h-3 text-cyan-400"></i>Incidentes</li>
+        <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3 h-3 text-cyan-400"></i>Fotos</li>
+        <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3 h-3 text-cyan-400"></i>Monitoreo</li>
+        <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3 h-3 text-cyan-400"></i>2 empresas</li>
+       </ul><button class="w-full btn-primary py-2 rounded-full font-semibold text-xs md:text-sm">Solicitar</button>
+      </div><!-- Enterprise -->
+      <div class="glass card-hover rounded-lg md:rounded-xl p-4 md:p-5">
+       <h3 class="font-bold text-sm md:text-base mb-1">TECNOVA ENTERPRISE</h3>
+       <p class="text-xl md:text-2xl font-bold gradient-text mb-3 md:mb-4">ENTERPRISE</p>
+       <ul class="space-y-1.5 md:space-y-2 text-xs text-gray-300 mb-4 md:mb-5">
+        <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3 h-3 text-cyan-400"></i>Todo Security</li>
+        <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3 h-3 text-cyan-400"></i>IA avanzada</li>
+        <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3 h-3 text-cyan-400"></i>Multiempresa</li>
+        <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3 h-3 text-cyan-400"></i>Panel corp</li>
+        <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3 h-3 text-cyan-400"></i>Usuarios +</li>
+        <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3 h-3 text-cyan-400"></i>Ilimitado</li>
+       </ul><button class="w-full btn-secondary py-2 rounded-full font-medium text-xs md:text-sm">Cotizar</button>
+      </div>
+     </div>
+    </div>
+   </section><!-- ESTADÍSTICAS -->
+   <section class="py-12 md:py-20 px-4 md:px-6">
+    <div class="max-w-5xl mx-auto">
+     <div class="glass-strong rounded-2xl md:rounded-3xl p-8 md:p-12 grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 text-center">
+      <div>
+       <p class="text-2xl md:text-4xl font-bold gradient-text counter" data-target="10000">0</p>
+       <p class="text-xs md:text-sm text-gray-400 mt-1 md:mt-2">Activos monitoreados</p>
+      </div>
+      <div>
+       <p class="text-2xl md:text-4xl font-bold gradient-text counter" data-target="5000">0</p>
+       <p class="text-xs md:text-sm text-gray-400 mt-1 md:mt-2">Movimientos registrados</p>
+      </div>
+      <div>
+       <p class="text-2xl md:text-4xl font-bold gradient-text">99.9%</p>
+       <p class="text-xs md:text-sm text-gray-400 mt-1 md:mt-2">Disponibilidad</p>
+      </div>
+      <div>
+       <p class="text-2xl md:text-4xl font-bold gradient-text">24/7</p>
+       <p class="text-xs md:text-sm text-gray-400 mt-1 md:mt-2">Monitoreo</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- TESTIMONIOS -->
+   <section class="py-12 md:py-20 px-4 md:px-6">
+    <div class="max-w-5xl mx-auto">
+     <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-center mb-8 md:mb-14">Lo que dicen <span class="gradient-text">nuestros clientes</span></h2>
+     <div class="grid md:grid-cols-3 gap-4 md:gap-6">
+      <div class="glass card-hover rounded-xl md:rounded-2xl p-5 md:p-7"><i data-lucide="quote" class="w-5 md:w-6 h-5 md:h-6 text-blue-400 mb-3 md:mb-4"></i>
+       <p class="text-sm md:text-base text-gray-300 mb-4 md:mb-6">"Ahora sabemos exactamente qué ocurre con nuestro inventario."</p>
+       <p class="text-xs md:text-sm font-semibold">Carlos Méndez</p>
+       <p class="text-xs text-gray-500">Director de Operaciones</p>
+      </div>
+      <div class="glass card-hover rounded-xl md:rounded-2xl p-5 md:p-7"><i data-lucide="quote" class="w-5 md:w-6 h-5 md:h-6 text-cyan-400 mb-3 md:mb-4"></i>
+       <p class="text-sm md:text-base text-gray-300 mb-4 md:mb-6">"Reducimos pérdidas y mejoramos nuestros procesos."</p>
+       <p class="text-xs md:text-sm font-semibold">Laura Rodríguez</p>
+       <p class="text-xs text-gray-500">Gerente General</p>
+      </div>
+      <div class="glass card-hover rounded-xl md:rounded-2xl p-5 md:p-7"><i data-lucide="quote" class="w-5 md:w-6 h-5 md:h-6 text-purple-400 mb-3 md:mb-4"></i>
+       <p class="text-sm md:text-base text-gray-300 mb-4 md:mb-6">"La información está disponible en segundos."</p>
+       <p class="text-xs md:text-sm font-semibold">Roberto Fernández</p>
+       <p class="text-xs text-gray-500">Administrador</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- VISIÓN -->
+   <section class="py-12 md:py-20 px-4 md:px-6">
+    <div class="max-w-3xl mx-auto text-center">
+     <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 md:mb-6">Nuestra <span class="gradient-text">visión</span></h2>
+     <p class="text-sm md:text-base text-gray-400 leading-relaxed">Ayudar a empresas de cualquier tamaño a tener acceso a herramientas modernas de control, inventario y seguridad sin necesidad de grandes inversiones.</p>
+    </div>
+   </section><!-- CONTACTO -->
+   <section id="contacto" class="py-12 md:py-20 px-4 md:px-6">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-6 md:gap-12 items-center">
+     <div>
+      <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 md:mb-4">¿Listo para <span class="gradient-text">modernizar</span> tu empresa?</h2>
+      <p class="text-sm md:text-base text-gray-400 mb-6 md:mb-8">Solicita una demostración y descubre cómo Tecnova puede ayudarte a tener mayor control sobre tu negocio.</p>
+      <div class="flex flex-col sm:flex-row flex-wrap gap-3 md:gap-4"><button class="btn-primary px-6 md:px-8 py-2.5 md:py-3 rounded-full font-semibold text-sm md:text-base">Solicitar Demo</button> <button class="btn-secondary px-6 md:px-8 py-2.5 md:py-3 rounded-full font-medium text-sm md:text-base">Contactar Ventas</button>
+      </div>
+     </div>
+     <div class="placeholder-img w-full h-48 sm:h-56 md:h-64">
+      [IMG_CONTACTO]
+     </div>
+    </div>
+   </section><!-- FOOTER -->
+   <footer class="border-t border-white/5 py-8 md:py-12 px-4 md:px-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 md:gap-6">
+     <div class="flex items-center gap-1 md:gap-2 text-center md:text-left">
+      <div class="w-6 md:w-7 h-6 md:h-7 rounded-lg bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center font-bold text-xs md:text-sm">
+       T
+      </div><span class="font-bold text-sm md:text-base">TECNOVA</span> <span class="text-gray-500 text-xs md:text-sm ml-1 md:ml-2">Control Inteligente para Empresas</span>
+     </div>
+     <div class="flex flex-wrap gap-4 md:gap-6 text-xs md:text-sm text-gray-500 justify-center md:justify-start"><a href="#" class="hover:text-white transition">Inicio</a> <a href="#soluciones" class="hover:text-white transition">Soluciones</a> <a href="#inventario" class="hover:text-white transition">Inventario</a> <a href="#seguridad" class="hover:text-white transition">Seguridad</a> <a href="#planes" class="hover:text-white transition">Planes</a> <a href="#contacto" class="hover:text-white transition">Contacto</a>
+     </div>
+     <p class="text-xs text-gray-600">© TECNOVA</p>
+    </div>
+   </footer>
+  </div>
+  <script>
+  lucide.createIcons();
+
+  // Counter animation
+  const counters = document.querySelectorAll('.counter[data-target]');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = +el.dataset.target;
+        let current = 0;
+        const step = target / 60;
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) { current = target; clearInterval(timer); }
+          el.textContent = '+' + Math.floor(current).toLocaleString();
+        }, 20);
+        observer.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => observer.observe(c));
+
+  // Element SDK
+  const defaultConfig = {
+    hero_title: 'TECNOVA',
+    hero_subtitle: 'Controla tu inventario, protege tus activos y supervisa tu empresa desde una sola plataforma.',
+    cta_button: 'Solicitar Demo',
+    background_color: '#0a0a0f',
+    surface_color: '#141420',
+    text_color: '#ffffff',
+    primary_action: '#0077ff',
+    secondary_action: '#00ffff'
+  };
+
+  function applyConfig(config) {
+    const t = document.getElementById('hero-title');
+    const s = document.getElementById('hero-subtitle');
+    const b = document.getElementById('cta-btn');
+    if (t) t.textContent = config.hero_title || defaultConfig.hero_title;
+    if (s) s.textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+    if (b) b.textContent = config.cta_button || defaultConfig.cta_button;
+    document.body.parentElement.style.background = config.background_color || defaultConfig.background_color;
+  }
+
+  window.elementSdk.init({
+    defaultConfig,
+    onConfigChange: async (config) => applyConfig(config),
+    mapToCapabilities: (config) => ({
+      recolorables: [
+        { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+        { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+        { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+        { get: () => config.primary_action || defaultConfig.primary_action, set: (v) => { config.primary_action = v; window.elementSdk.setConfig({ primary_action: v }); } },
+        { get: () => config.secondary_action || defaultConfig.secondary_action, set: (v) => { config.secondary_action = v; window.elementSdk.setConfig({ secondary_action: v }); } }
+      ],
+      borderables: [],
+      fontEditable: {
+        get: () => config.font_family || 'Outfit',
+        set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+      },
+      fontSizeable: {
+        get: () => config.font_size || 16,
+        set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+      }
+    }),
+    mapToEditPanelValues: (config) => new Map([
+      ['hero_title', config.hero_title || defaultConfig.hero_title],
+      ['hero_subtitle', config.hero_subtitle || defaultConfig.hero_subtitle],
+      ['cta_button', config.cta_button || defaultConfig.cta_button]
+    ])
+  });
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a07471306e8f769c',t:'MTc4MDcxNzcxMw=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

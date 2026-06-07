@@ -1,0 +1,518 @@
+﻿<!doctype html>
+<html lang="es" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TECNOVA - Enterprise Security &amp; Inventory</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpeg">
+  <link rel="apple-touch-icon" href="logo.jpeg">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    * { font-family: 'Sora', sans-serif; }
+    .mono { font-family: 'IBM Plex Mono', monospace; }
+    body { background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%); }
+    .nav-item { transition: all 0.25s ease; position: relative; }
+    .nav-item:after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 2px; background: #00d9ff; transition: width 0.3s; }
+    .nav-item.active:after { width: 100%; }
+    .nav-item:hover { color: #00d9ff; }
+    .card { transition: all 0.35s cubic-bezier(0.4,0,0.2,1); position: relative; overflow: hidden; }
+    .card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(0,217,255,0.05), transparent); opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+    .card:hover::before { opacity: 1; }
+    .card:hover { transform: translateY(-2px); border-color: rgba(0,217,255,0.4); }
+    .kpi-card { position: relative; }
+    .kpi-card::after { content: ''; position: absolute; top: 0; right: 0; width: 100px; height: 100px; background: radial-gradient(circle, rgba(0,217,255,0.1), transparent); border-radius: 50%; }
+    .pulse-critical { animation: pulseCritical 1.5s infinite; }
+    @keyframes pulseCritical { 0%,100%{ box-shadow: 0 0 0 0 rgba(239,68,68,0.7); } 50%{ box-shadow: 0 0 0 8px rgba(239,68,68,0); } }
+    .pulse-warning { animation: pulseWarning 2s infinite; }
+    @keyframes pulseWarning { 0%,100%{ box-shadow: 0 0 0 0 rgba(245,158,11,0.7); } 50%{ box-shadow: 0 0 0 8px rgba(245,158,11,0); } }
+    .fade-in { animation: fadeIn 0.5s ease both; }
+    .fade-in:nth-child(1) { animation-delay: 0.05s; }
+    .fade-in:nth-child(2) { animation-delay: 0.1s; }
+    .fade-in:nth-child(3) { animation-delay: 0.15s; }
+    .fade-in:nth-child(4) { animation-delay: 0.2s; }
+    .fade-in:nth-child(5) { animation-delay: 0.25s; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .glow-text { text-shadow: 0 0 20px rgba(0,217,255,0.5); }
+    .scanning { animation: scanning 2s linear infinite; }
+    @keyframes scanning { 0%,100%{ background-position: 0% 50%; } 50%{ background-position: 100% 50%; } }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(0,217,255,0.05); }
+    ::-webkit-scrollbar-thumb { background: rgba(0,217,255,0.3); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(0,217,255,0.5); }
+    .tech-border { border: 1px solid; border-image: linear-gradient(135deg, rgba(0,217,255,0.5), rgba(31,41,55,0.5)) 1; }
+  </style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <style>body { box-sizing: border-box; }</style>
+ <script src="/_sdk/telemetry_sdk.js"></script></head>
+ <body class="h-full bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 text-slate-50">
+  <div class="flex h-full w-full flex-col">
+   <!-- Top Navigation Bar -->
+   <nav class="fixed top-0 left-0 right-0 z-40 bg-slate-950/95 backdrop-blur-xl border-b border-cyan-500/20 shadow-2xl">
+    <div class="flex items-center justify-between px-8 py-4">
+     <div class="flex items-center gap-4">
+      <div class="relative">
+       <div class="absolute inset-0 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-xl blur opacity-75"></div>
+       <div class="relative w-10 h-10 bg-slate-900 rounded-xl flex items-center justify-center overflow-hidden">
+        <img src="logo.jpeg" alt="TECNOVA" class="w-full h-full object-cover">
+       </div>
+      </div>
+      <div>
+       <h1 id="platform-name" class="text-xl font-bold tracking-wider text-white">TECNOVA</h1>
+       <p id="company-name" class="text-xs text-cyan-400/70 font-mono">Enterprise Security</p>
+      </div>
+     </div>
+     <nav class="flex gap-2 items-center overflow-x-auto">
+      <button onclick="showSection('dashboard')" data-section="dashboard" class="nav-item active text-xs font-medium text-slate-300 px-3 py-2 hover:text-cyan-400 flex items-center gap-1.5 transition whitespace-nowrap"><i data-lucide="gauge" class="w-4 h-4"></i><span class="hidden sm:inline">Dashboard</span></button> <button onclick="showSection('inventario')" data-section="inventario" class="nav-item text-xs font-medium text-slate-300 px-3 py-2 hover:text-cyan-400 flex items-center gap-1.5 transition whitespace-nowrap"><i data-lucide="package" class="w-4 h-4"></i><span class="hidden sm:inline">Inventario</span></button> <button onclick="showSection('empleados')" data-section="empleados" class="nav-item text-xs font-medium text-slate-300 px-3 py-2 hover:text-cyan-400 flex items-center gap-1.5 transition whitespace-nowrap"><i data-lucide="users" class="w-4 h-4"></i><span class="hidden sm:inline">Empleados</span></button> <button onclick="showSection('ventas')" data-section="ventas" class="nav-item text-xs font-medium text-slate-300 px-3 py-2 hover:text-cyan-400 flex items-center gap-1.5 transition whitespace-nowrap"><i data-lucide="shopping-cart" class="w-4 h-4"></i><span class="hidden sm:inline">POS</span></button> <button onclick="showSection('nfc')" data-section="nfc" class="nav-item text-xs font-medium text-slate-300 px-3 py-2 hover:text-cyan-400 flex items-center gap-1.5 transition whitespace-nowrap"><i data-lucide="radio" class="w-4 h-4"></i><span class="hidden sm:inline">NFC</span></button> <button onclick="showSection('ia')" data-section="ia" class="nav-item text-xs font-medium text-slate-300 px-3 py-2 hover:text-cyan-400 flex items-center gap-1.5 transition whitespace-nowrap"><i data-lucide="cpu" class="w-4 h-4"></i><span class="hidden sm:inline">IA</span></button> <button onclick="showSection('alertas')" data-section="alertas" class="nav-item text-xs font-medium text-slate-300 px-3 py-2 hover:text-cyan-400 flex items-center gap-1.5 transition relative whitespace-nowrap"><i data-lucide="alert-circle" class="w-4 h-4"></i><span class="hidden sm:inline">Alertas</span><span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs px-1.5 rounded-full font-bold pulse-critical w-5 h-5 flex items-center justify-center">5</span></button> <button onclick="showSection('reportes')" data-section="reportes" class="nav-item text-xs font-medium text-slate-300 px-3 py-2 hover:text-cyan-400 flex items-center gap-1.5 transition whitespace-nowrap"><i data-lucide="file-text" class="w-4 h-4"></i><span class="hidden sm:inline">Reportes</span></button> <button onclick="showSection('config')" data-section="config" class="nav-item text-xs font-medium text-slate-300 px-3 py-2 hover:text-cyan-400 flex items-center gap-1.5 transition whitespace-nowrap"><i data-lucide="settings" class="w-4 h-4"></i><span class="hidden sm:inline">Config</span></button>
+     </nav>
+     <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-xs font-bold text-white cursor-pointer hover:shadow-lg hover:shadow-cyan-500/50 transition">
+      AD
+     </div>
+    </div>
+   </nav><!-- Main Content -->
+   <main class="flex-1 overflow-y-auto pt-24 pb-8"><!-- Dashboard Section -->
+    <section id="sec-dashboard" class="p-8">
+     <div class="mb-8">
+      <h2 class="text-4xl font-bold tracking-tight mb-2">Dashboard Central</h2>
+      <p class="text-slate-400 text-sm">Monitoreo en tiempo real de inventario, seguridad y operaciones</p>
+     </div><!-- KPI Cards -->
+     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
+      <div class="fade-in kpi-card card bg-gradient-to-br from-slate-800/50 to-slate-900/50 border border-cyan-500/30 rounded-xl p-5">
+       <div class="flex items-center justify-between mb-3">
+        <span class="text-xs font-semibold text-slate-400 uppercase tracking-widest">Empleados</span>
+        <div class="w-8 h-8 bg-cyan-500/20 rounded-lg flex items-center justify-center">
+         <i data-lucide="users" class="w-4 h-4 text-cyan-400"></i>
+        </div>
+       </div>
+       <p class="text-3xl font-bold">24</p>
+       <p class="text-xs text-cyan-400 mt-2 font-mono">â†‘ 2 este mes</p>
+      </div>
+      <div class="fade-in kpi-card card bg-gradient-to-br from-slate-800/50 to-slate-900/50 border border-blue-500/30 rounded-xl p-5">
+       <div class="flex items-center justify-between mb-3">
+        <span class="text-xs font-semibold text-slate-400 uppercase tracking-widest">Productos</span>
+        <div class="w-8 h-8 bg-blue-500/20 rounded-lg flex items-center justify-center">
+         <i data-lucide="package" class="w-4 h-4 text-blue-400"></i>
+        </div>
+       </div>
+       <p class="text-3xl font-bold">1,247</p>
+       <p class="text-xs text-blue-400 mt-2 font-mono">En 8 categorí­as</p>
+      </div>
+      <div class="fade-in kpi-card card bg-gradient-to-br from-slate-800/50 to-slate-900/50 border border-emerald-500/30 rounded-xl p-5">
+       <div class="flex items-center justify-between mb-3">
+        <span class="text-xs font-semibold text-slate-400 uppercase tracking-widest">Valor Total</span>
+        <div class="w-8 h-8 bg-emerald-500/20 rounded-lg flex items-center justify-center">
+         <i data-lucide="dollar-sign" class="w-4 h-4 text-emerald-400"></i>
+        </div>
+       </div>
+       <p class="text-3xl font-bold">$842K</p>
+       <p class="text-xs text-emerald-400 mt-2 font-mono">â†‘ 5.2% vs mes</p>
+      </div>
+      <div class="fade-in kpi-card card bg-gradient-to-br from-slate-800/50 to-slate-900/50 border border-amber-500/30 rounded-xl p-5">
+       <div class="flex items-center justify-between mb-3">
+        <span class="text-xs font-semibold text-slate-400 uppercase tracking-widest">Herramientas</span>
+        <div class="w-8 h-8 bg-amber-500/20 rounded-lg flex items-center justify-center">
+         <i data-lucide="wrench" class="w-4 h-4 text-amber-400"></i>
+        </div>
+       </div>
+       <p class="text-3xl font-bold">145</p>
+       <p class="text-xs text-amber-400 mt-2 font-mono">Stock óptimo</p>
+      </div>
+      <div class="fade-in kpi-card card bg-gradient-to-br from-red-900/20 to-slate-900/50 border border-red-500/40 rounded-xl p-5 pulse-critical">
+       <div class="flex items-center justify-between mb-3">
+        <span class="text-xs font-semibold text-slate-400 uppercase tracking-widest">Alertas</span>
+        <div class="w-8 h-8 bg-red-500/30 rounded-lg flex items-center justify-center">
+         <i data-lucide="alert-triangle" class="w-4 h-4 text-red-400"></i>
+        </div>
+       </div>
+       <p class="text-3xl font-bold text-red-400">5</p>
+       <p class="text-xs text-red-400 mt-2 font-mono">Requieren acción</p>
+      </div>
+     </div><!-- Charts Row -->
+     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="lg:col-span-2 card bg-slate-800/30 border border-slate-700/50 rounded-xl p-6">
+       <div class="flex items-center justify-between gap-3 mb-4">
+        <h3 id="movements-chart-title" class="text-sm font-semibold flex items-center gap-2"><i data-lucide="activity" class="w-4 h-4 text-cyan-400"></i><span id="movements-chart-label">Movimientos - Semana</span></h3>
+        <select id="movement-period-select" class="bg-slate-900/60 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-300 focus:outline-none focus:border-cyan-500">
+         <option value="today">Hoy</option>
+         <option value="week" selected>Semana</option>
+         <option value="month">Mes</option>
+         <option value="year">Año</option>
+        </select>
+       </div>
+        <div class="relative h-72 max-h-72 overflow-hidden">
+         <canvas id="chartMovimientos" class="h-full w-full"></canvas>
+        </div>
+      </div>
+      <div class="card bg-slate-800/30 border border-slate-700/50 rounded-xl p-6">
+       <h3 class="text-sm font-semibold mb-4 flex items-center gap-2"><i data-lucide="zap" class="w-4 h-4 text-amber-400"></i>Últimos Eventos</h3>
+       <div class="space-y-2 text-xs">
+        <div class="p-3 bg-emerald-500/10 border-l-2 border-emerald-500 rounded">
+         <p class="font-mono text-emerald-300">Carlos M. - Entrada</p>
+         <p class="text-slate-500">08:02 AM</p>
+        </div>
+        <div class="p-3 bg-amber-500/10 border-l-2 border-amber-500 rounded">
+         <p class="font-mono text-amber-300">Ana L. - Salida</p>
+         <p class="text-slate-500">07:55 AM</p>
+        </div>
+        <div class="p-3 bg-red-500/10 border-l-2 border-red-500 rounded">
+         <p class="font-mono text-red-300">Desconocido detectado</p>
+         <p class="text-slate-500">07:30 AM</p>
+        </div>
+        <div class="p-3 bg-blue-500/10 border-l-2 border-blue-500 rounded">
+         <p class="font-mono text-blue-300">Robo hormiga - Alerta</p>
+         <p class="text-slate-500">07:15 AM</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Inventario Section -->
+    <section id="sec-inventario" class="p-8 hidden">
+     <div class="flex items-center justify-between mb-8">
+      <div>
+       <h2 class="text-4xl font-bold tracking-tight mb-2">Gestión de Inventario</h2>
+       <p class="text-slate-400 text-sm">Control total de productos y ubicaciones</p>
+      </div><button onclick="toggleModal('modal-producto')" class="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white px-6 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-2 shadow-lg shadow-cyan-500/30"><i data-lucide="plus-circle" class="w-4 h-4"></i>Nuevo Producto</button>
+     </div>
+     <div class="flex gap-3 mb-6">
+      <div class="relative flex-1 max-w-xs">
+       <i data-lucide="search" class="w-4 h-4 text-slate-500 absolute left-4 top-1/2 -translate-y-1/2"></i><input type="text" placeholder="Buscar producto..." class="w-full bg-slate-800/50 border border-slate-700/50 rounded-lg pl-11 pr-4 py-2.5 text-sm focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/20">
+      </div><select class="bg-slate-800/50 border border-slate-700/50 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-cyan-500"><option value="">Todas las categorías</option></select>
+     </div>
+     <div class="card bg-slate-800/30 border border-slate-700/50 rounded-xl overflow-hidden">
+      <table class="w-full text-xs">
+       <thead class="bg-slate-900/50 border-b border-slate-700/50">
+        <tr>
+         <th class="px-6 py-3 text-left font-semibold text-slate-300">Código</th>
+         <th class="px-6 py-3 text-left font-semibold text-slate-300">UID NFC</th>
+         <th class="px-6 py-3 text-left font-semibold text-slate-300">Producto</th>
+         <th class="px-6 py-3 text-left font-semibold text-slate-300">Categorí­a</th>
+         <th class="px-6 py-3 text-center font-semibold text-slate-300">Cantidad</th>
+         <th class="px-6 py-3 text-right font-semibold text-slate-300">Precio</th>
+         <th class="px-6 py-3 text-right font-semibold text-slate-300">Valor Total</th>
+         <th class="px-6 py-3 text-left font-semibold text-slate-300">Estado</th>
+         <th class="px-6 py-3 text-center font-semibold text-slate-300">Acciones</th>
+        </tr>
+       </thead>
+       <tbody class="divide-y divide-slate-700/30">
+        <tr class="hover:bg-slate-700/20 transition">
+         <td class="px-6 py-4 font-mono text-cyan-400">PROD-001</td>
+         <td class="px-6 py-4 font-mono text-slate-400">04:FE:AC:92</td>
+         <td class="px-6 py-4 font-semibold">Laptop Dell XPS</td>
+         <td class="px-6 py-4"><span class="bg-blue-500/20 text-blue-300 px-2 py-1 rounded text-xs font-medium">Electrónica</span></td>
+         <td class="px-6 py-4 text-center">15</td>
+         <td class="px-6 py-4 text-right">$28.5K</td>
+         <td class="px-6 py-4 text-right font-bold text-emerald-400">$427.5K</td>
+         <td class="px-6 py-4"><span class="bg-emerald-500/20 text-emerald-300 px-2 py-1 rounded text-xs font-medium">âœ“ Stock OK</span></td>
+         <td class="px-6 py-4 text-center flex gap-2 justify-center"><button class="p-2 hover:bg-slate-700 rounded transition"><i data-lucide="edit-2" class="w-3 h-3 text-cyan-400"></i></button><button class="p-2 hover:bg-slate-700 rounded transition"><i data-lucide="trash-2" class="w-3 h-3 text-red-400"></i></button></td>
+        </tr>
+        <tr class="hover:bg-slate-700/20 transition">
+         <td class="px-6 py-4 font-mono text-cyan-400">PROD-002</td>
+         <td class="px-6 py-4 font-mono text-slate-400">04:B2:33:41</td>
+         <td class="px-6 py-4 font-semibold">Taladro Bosch</td>
+         <td class="px-6 py-4"><span class="bg-amber-500/20 text-amber-300 px-2 py-1 rounded text-xs font-medium">Herramientas</span></td>
+         <td class="px-6 py-4 text-center"><span class="text-red-400 font-bold">3</span></td>
+         <td class="px-6 py-4 text-right">$4.2K</td>
+         <td class="px-6 py-4 text-right font-bold text-amber-400">$12.6K</td>
+         <td class="px-6 py-4"><span class="bg-red-500/20 text-red-300 px-2 py-1 rounded text-xs font-medium">âš  Bajo stock</span></td>
+         <td class="px-6 py-4 text-center flex gap-2 justify-center"><button class="p-2 hover:bg-slate-700 rounded transition"><i data-lucide="edit-2" class="w-3 h-3 text-cyan-400"></i></button><button class="p-2 hover:bg-slate-700 rounded transition"><i data-lucide="trash-2" class="w-3 h-3 text-red-400"></i></button></td>
+        </tr>
+        <tr class="hover:bg-slate-700/20 transition">
+         <td class="px-6 py-4 font-mono text-cyan-400">PROD-003</td>
+         <td class="px-6 py-4 font-mono text-slate-400">04:AA:71:B5</td>
+         <td class="px-6 py-4 font-semibold">Cable HDMI 2m</td>
+         <td class="px-6 py-4"><span class="bg-blue-500/20 text-blue-300 px-2 py-1 rounded text-xs font-medium">Electrónica</span></td>
+         <td class="px-6 py-4 text-center">248</td>
+         <td class="px-6 py-4 text-right">$185</td>
+         <td class="px-6 py-4 text-right font-bold text-emerald-400">$45.8K</td>
+         <td class="px-6 py-4"><span class="bg-emerald-500/20 text-emerald-300 px-2 py-1 rounded text-xs font-medium">âœ“ Stock OK</span></td>
+         <td class="px-6 py-4 text-center flex gap-2 justify-center"><button class="p-2 hover:bg-slate-700 rounded transition"><i data-lucide="edit-2" class="w-3 h-3 text-cyan-400"></i></button><button class="p-2 hover:bg-slate-700 rounded transition"><i data-lucide="trash-2" class="w-3 h-3 text-red-400"></i></button></td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+    </section><!-- Empleados Section -->
+    <section id="sec-empleados" class="p-8 hidden">
+     <div class="flex items-center justify-between mb-8">
+      <div>
+       <h2 class="text-4xl font-bold tracking-tight mb-2">Gestión de Empleados</h2>
+       <p class="text-slate-400 text-sm">Control completo de personal y accesos</p>
+      </div><button onclick="toggleModal('modal-empleado')" class="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white px-6 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-2 shadow-lg shadow-cyan-500/30"><i data-lucide="plus-circle" class="w-4 h-4"></i>Nuevo Empleado</button>
+     </div>
+     <div class="flex gap-3 mb-6">
+      <div class="relative flex-1 max-w-xs">
+       <i data-lucide="search" class="w-4 h-4 text-slate-500 absolute left-4 top-1/2 -translate-y-1/2"></i><input type="text" id="search-empleados" placeholder="Buscar empleado..." class="w-full bg-slate-800/50 border border-slate-700/50 rounded-lg pl-11 pr-4 py-2.5 text-sm focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/20">
+      </div><select id="filter-area" class="bg-slate-800/50 border border-slate-700/50 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-cyan-500"><option value="">Todas las áreas</option><option value="IT">IT</option><option value="RH">Recursos Humanos</option><option value="Logí­stica">Logí­stica</option><option value="Seguridad">Seguridad</option><option value="Operaciones">Operaciones</option></select>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="empleados-grid"><!-- Tarjetas de empleados generadas dinámicamente -->
+      <div class="fade-in card bg-gradient-to-br from-slate-800/50 to-slate-900/50 border border-cyan-500/30 rounded-xl overflow-hidden hover:border-cyan-500/60">
+       <div class="h-24 bg-gradient-to-r from-cyan-500/20 to-blue-500/20 border-b border-cyan-500/20 flex items-center justify-center">
+        <div class="w-20 h-20 rounded-full bg-gradient-to-br from-violet-400 to-purple-500 flex items-center justify-center text-2xl font-bold text-white">
+         CM
+        </div>
+       </div>
+       <div class="p-5">
+        <h3 class="font-bold text-sm mb-1">Carlos Mendoza</h3>
+        <p class="text-xs text-cyan-400 font-mono mb-3">UID: 04:FE:AC:92</p>
+        <div class="space-y-2 text-xs mb-4">
+         <div class="flex justify-between">
+          <span class="text-slate-400">área:</span> <span class="font-semibold text-slate-200">IT</span>
+         </div>
+         <div class="flex justify-between">
+          <span class="text-slate-400">Puesto:</span> <span class="font-semibold text-slate-200">Técnico</span>
+         </div>
+         <div class="flex justify-between">
+          <span class="text-slate-400">Horario:</span> <span class="font-semibold text-slate-200">8AM - 5PM</span>
+         </div>
+         <div class="flex justify-between">
+          <span class="text-slate-400">Estado:</span> <span class="bg-emerald-500/30 text-emerald-300 px-2 py-0.5 rounded text-xs font-semibold">Activo</span>
+         </div>
+        </div>
+        <div class="flex gap-2"><button class="flex-1 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 py-2 rounded-lg text-xs font-semibold transition" onclick="editEmpleado(this)"><i data-lucide="edit-2" class="w-3 h-3 inline mr-1"></i>Editar</button> <button class="flex-1 bg-red-500/20 hover:bg-red-500/30 text-red-300 py-2 rounded-lg text-xs font-semibold transition" onclick="deleteEmpleado(this)"><i data-lucide="trash-2" class="w-3 h-3 inline mr-1"></i>Eliminar</button>
+        </div>
+       </div>
+      </div>
+      <div class="fade-in card bg-gradient-to-br from-slate-800/50 to-slate-900/50 border border-emerald-500/30 rounded-xl overflow-hidden hover:border-emerald-500/60">
+       <div class="h-24 bg-gradient-to-r from-emerald-500/20 to-teal-500/20 border-b border-emerald-500/20 flex items-center justify-center">
+        <div class="w-20 h-20 rounded-full bg-gradient-to-br from-pink-400 to-rose-500 flex items-center justify-center text-2xl font-bold text-white">
+         AL
+        </div>
+       </div>
+       <div class="p-5">
+        <h3 class="font-bold text-sm mb-1">Ana López</h3>
+        <p class="text-xs text-cyan-400 font-mono mb-3">UID: 04:B2:33:41</p>
+        <div class="space-y-2 text-xs mb-4">
+         <div class="flex justify-between">
+          <span class="text-slate-400">área:</span> <span class="font-semibold text-slate-200">RH</span>
+         </div>
+         <div class="flex justify-between">
+          <span class="text-slate-400">Puesto:</span> <span class="font-semibold text-slate-200">Coordinadora</span>
+         </div>
+         <div class="flex justify-between">
+          <span class="text-slate-400">Horario:</span> <span class="font-semibold text-slate-200">9AM - 6PM</span>
+         </div>
+         <div class="flex justify-between">
+          <span class="text-slate-400">Estado:</span> <span class="bg-emerald-500/30 text-emerald-300 px-2 py-0.5 rounded text-xs font-semibold">Activo</span>
+         </div>
+        </div>
+        <div class="flex gap-2"><button class="flex-1 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 py-2 rounded-lg text-xs font-semibold transition" onclick="editEmpleado(this)"><i data-lucide="edit-2" class="w-3 h-3 inline mr-1"></i>Editar</button> <button class="flex-1 bg-red-500/20 hover:bg-red-500/30 text-red-300 py-2 rounded-lg text-xs font-semibold transition" onclick="deleteEmpleado(this)"><i data-lucide="trash-2" class="w-3 h-3 inline mr-1"></i>Eliminar</button>
+        </div>
+       </div>
+      </div>
+      <div class="fade-in card bg-gradient-to-br from-slate-800/50 to-slate-900/50 border border-blue-500/30 rounded-xl overflow-hidden hover:border-blue-500/60">
+       <div class="h-24 bg-gradient-to-r from-blue-500/20 to-indigo-500/20 border-b border-blue-500/20 flex items-center justify-center">
+        <div class="w-20 h-20 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-2xl font-bold text-white">
+         JR
+        </div>
+       </div>
+       <div class="p-5">
+        <h3 class="font-bold text-sm mb-1">Juan Ramí­rez</h3>
+        <p class="text-xs text-cyan-400 font-mono mb-3">UID: 04:AA:71:B5</p>
+        <div class="space-y-2 text-xs mb-4">
+         <div class="flex justify-between">
+          <span class="text-slate-400">área:</span> <span class="font-semibold text-slate-200">Logí­stica</span>
+         </div>
+         <div class="flex justify-between">
+          <span class="text-slate-400">Puesto:</span> <span class="font-semibold text-slate-200">Supervisor</span>
+         </div>
+         <div class="flex justify-between">
+          <span class="text-slate-400">Horario:</span> <span class="font-semibold text-slate-200">7AM - 4PM</span>
+         </div>
+         <div class="flex justify-between">
+          <span class="text-slate-400">Estado:</span> <span class="bg-emerald-500/30 text-emerald-300 px-2 py-0.5 rounded text-xs font-semibold">Activo</span>
+         </div>
+        </div>
+        <div class="flex gap-2"><button class="flex-1 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 py-2 rounded-lg text-xs font-semibold transition" onclick="editEmpleado(this)"><i data-lucide="edit-2" class="w-3 h-3 inline mr-1"></i>Editar</button> <button class="flex-1 bg-red-500/20 hover:bg-red-500/30 text-red-300 py-2 rounded-lg text-xs font-semibold transition" onclick="deleteEmpleado(this)"><i data-lucide="trash-2" class="w-3 h-3 inline mr-1"></i>Eliminar</button>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+    <section id="sec-nfc" class="p-8 hidden">
+     <div class="mb-8">
+      <h2 class="text-4xl font-bold tracking-tight mb-2">Gestión NFC</h2>
+      <p class="text-slate-400 text-sm">Control de etiquetas y ubicación de tags</p>
+      <div class="mt-4 inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-slate-900/60 px-3 py-1.5 text-xs text-slate-300">
+       <span class="text-slate-500 uppercase tracking-wider">Último UID leído:</span>
+       <span id="current-uid-display" class="font-mono text-cyan-400">Sin lectura</span>
+      </div>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+      <div class="fade-in kpi-card card bg-gradient-to-br from-cyan-900/20 to-slate-900/50 border border-cyan-500/30 rounded-xl p-5">
+       <div class="flex items-center justify-between mb-3">
+        <span class="text-xs font-semibold text-slate-400 uppercase">Tags Asignados</span> <i data-lucide="radio-tower" class="w-5 h-5 text-cyan-400"></i>
+       </div>
+       <p class="text-3xl font-bold">847</p>
+       <p class="text-xs text-cyan-400 mt-2 font-mono">85% del total</p>
+      </div>
+      <div class="fade-in kpi-card card bg-gradient-to-br from-emerald-900/20 to-slate-900/50 border border-emerald-500/30 rounded-xl p-5">
+       <div class="flex items-center justify-between mb-3">
+        <span class="text-xs font-semibold text-slate-400 uppercase">Tags Libres</span> <i data-lucide="radio" class="w-5 h-5 text-emerald-400"></i>
+       </div>
+       <p class="text-3xl font-bold">143</p>
+       <p class="text-xs text-emerald-400 mt-2 font-mono">Disponibles</p>
+      </div>
+      <div class="fade-in kpi-card card bg-gradient-to-br from-red-900/20 to-slate-900/50 border border-red-500/30 rounded-xl p-5 pulse-warning">
+       <div class="flex items-center justify-between mb-3">
+        <span class="text-xs font-semibold text-slate-400 uppercase">Tags Extraviados</span> <i data-lucide="alert-circle" class="w-5 h-5 text-red-400"></i>
+       </div>
+       <p class="text-3xl font-bold text-red-400">10</p>
+       <p class="text-xs text-red-400 mt-2 font-mono">Ubicación desconocida</p>
+      </div>
+     </div>
+     <div class="card bg-slate-800/30 border border-slate-700/50 rounded-xl overflow-hidden">
+      <table class="w-full text-xs">
+       <thead class="bg-slate-900/50 border-b border-slate-700/50">
+        <tr>
+         <th class="px-6 py-3 text-left font-semibold text-slate-300">UID</th>
+         <th class="px-6 py-3 text-left font-semibold text-slate-300">Asignado a</th>
+         <th class="px-6 py-3 text-left font-semibold text-slate-300">Tipo</th>
+         <th class="px-6 py-3 text-left font-semibold text-slate-300">Estado</th>
+         <th class="px-6 py-3 text-left font-semibold text-slate-300">Última Lectura</th>
+         <th class="px-6 py-3 text-center font-semibold text-slate-300">Acciones</th>
+        </tr>
+       </thead>
+       <tbody class="divide-y divide-slate-700/30">
+        <tr class="hover:bg-slate-700/20 transition">
+         <td class="px-6 py-4 font-mono text-cyan-400">04:FE:AC:92</td>
+         <td class="px-6 py-4">Laptop Dell XPS</td>
+         <td class="px-6 py-4"><span class="text-blue-400">Producto</span></td>
+         <td class="px-6 py-4"><span class="bg-emerald-500/20 text-emerald-300 px-2 py-1 rounded text-xs font-medium">Activo</span></td>
+         <td class="px-6 py-4 text-slate-400">2024-01-15 10:32</td>
+         <td class="px-6 py-4 text-center"><button class="text-cyan-400 hover:text-cyan-300">Ver</button></td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+    </section><!-- IA Section -->
+    <section id="sec-ia" class="p-8 hidden">
+     <div class="mb-8">
+      <h2 class="text-4xl font-bold tracking-tight mb-2">Centro de Vigilancia IA</h2>
+      <p class="text-slate-400 text-sm">Detección facial y análisis en tiempo real</p>
+     </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+       <div class="card bg-slate-800/30 border border-slate-700/50 rounded-xl p-6">
+        <h3 class="text-sm font-semibold mb-4 flex items-center gap-2"><i data-lucide="video" class="w-4 h-4 text-pink-400"></i>Transmisión en Vivo</h3>
+        <div id="ia-live-frame" class="aspect-video bg-gradient-to-br from-slate-900 to-slate-950 rounded-lg border border-slate-700/50 relative overflow-hidden">
+         <video id="ia-live-video" class="absolute inset-0 w-full h-full object-cover" autoplay muted playsinline></video>
+         <canvas id="ia-live-overlay" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+         <div class="absolute inset-0 opacity-10 scanning pointer-events-none" style="background: linear-gradient(90deg, transparent, rgba(0,217,255,0.5), transparent); background-size: 200% 100%;"></div>
+         <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-3">
+          <div id="ia-live-status" class="px-3 py-1.5 rounded-full bg-slate-900/80 border border-cyan-500/30 text-xs font-semibold text-cyan-300">Cámara apagada</div>
+          <div class="px-3 py-1.5 rounded-full bg-slate-900/80 border border-slate-700/50 text-xs font-mono text-slate-300"><span id="ia-face-count">0</span> rostros</div>
+         </div>
+         <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-3">
+          <div class="px-3 py-1.5 rounded-full bg-slate-900/80 border border-slate-700/50 text-xs font-mono text-slate-300">Zoom IA activo</div>
+          <button type="button" onclick="toggleIACamera()" class="bg-gradient-to-r from-pink-500 to-rose-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:from-pink-600 hover:to-rose-700">Iniciar Captura</button>
+         </div>
+        </div>
+       </div>
+      <div class="card bg-slate-800/30 border border-slate-700/50 rounded-xl p-6">
+       <h3 class="text-sm font-semibold mb-4 flex items-center gap-2"><i data-lucide="scan-face" class="w-4 h-4 text-cyan-400"></i>Resultado Análisis en Vivo</h3>
+       <div id="ia-live-panel">
+        <div class="flex flex-col items-center justify-center gap-3 text-slate-500 py-8">
+         <i data-lucide="scan-face" class="w-12 h-12 opacity-20"></i>
+         <p class="text-sm font-mono text-center">Inicia la cámara para detectar empleados</p>
+        </div>
+       </div>
+
+      </div>
+     </div>
+    </div>
+   </section><!-- Evidencias -->
+   <section id="sec-evidencias" class="p-8 hidden">
+    <div class="mb-8">
+     <h2 class="text-4xl font-bold tracking-tight mb-2">Historial de Evidencias</h2>
+     <p class="text-slate-400 text-sm">Registro de eventos faciales detectados por IA</p>
+    </div>
+    <div class="card bg-slate-800/30 border border-slate-700/50 rounded-xl p-6">
+     <div class="flex items-center justify-between mb-6">
+      <h3 class="text-sm font-semibold flex items-center gap-2"><i data-lucide="film" class="w-4 h-4 text-violet-400"></i>Registros IA</h3>
+      <div class="flex gap-2">
+       <input type="text" placeholder="Buscar..." class="bg-slate-900 border border-slate-700 text-sm text-slate-300 px-3 py-1.5 rounded-lg focus:outline-none focus:border-cyan-500/50">
+       <button class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 text-sm rounded-lg flex items-center gap-1 transition"><i data-lucide="filter" class="w-3 h-3"></i>Filtrar</button>
+      </div>
+     </div>
+     <div id="ia-roster-container" class="space-y-4">
+      <p class="text-slate-500 text-sm text-center py-8">Cargando registros...</p>
+     </div>
+    </div>
+   </section><!-- Config -->
+   <section id="sec-config" class="p-8 hidden">
+    <div class="mb-8">
+     <h2 class="text-4xl font-bold tracking-tight mb-2">Configuración</h2>
+     <p class="text-slate-400 text-sm">Ajustes del sistema TECNOVA</p>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+     <div class="card bg-slate-800/30 border border-slate-700/50 rounded-xl p-6">
+      <h3 class="text-sm font-semibold mb-4 flex items-center gap-2"><i data-lucide="building-2" class="w-4 h-4 text-cyan-400"></i>Información de Empresa</h3>
+      <div class="space-y-4">
+       <div>
+        <label class="text-xs text-slate-400 block mb-1">Nombre de Empresa</label>
+        <input type="text" value="TECNOVA Enterprise" class="w-full bg-slate-900 border border-slate-700 text-sm text-slate-300 px-3 py-2 rounded-lg focus:outline-none focus:border-cyan-500/50">
+       </div>
+       <div>
+        <label class="text-xs text-slate-400 block mb-1">RUC / ID Fiscal</label>
+        <input type="text" value="20123456789" class="w-full bg-slate-900 border border-slate-700 text-sm text-slate-300 px-3 py-2 rounded-lg focus:outline-none focus:border-cyan-500/50">
+       </div>
+       <button class="w-full bg-gradient-to-r from-cyan-500 to-blue-600 text-white py-2 rounded-lg text-sm font-semibold hover:from-cyan-600 hover:to-blue-700 transition">Guardar Cambios</button>
+      </div>
+     </div>
+     <div class="card bg-slate-800/30 border border-slate-700/50 rounded-xl p-6">
+      <h3 class="text-sm font-semibold mb-4 flex items-center gap-2"><i data-lucide="shield" class="w-4 h-4 text-pink-400"></i>Seguridad IA</h3>
+      <div class="space-y-4">
+       <div class="flex items-center justify-between">
+        <div>
+         <p class="text-sm font-medium">Reconocimiento Facial</p>
+         <p class="text-xs text-slate-400">Activar detección en tiempo real</p>
+        </div>
+        <label class="relative inline-flex items-center cursor-pointer"><input type="checkbox" class="sr-only peer" checked><div class="w-10 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[\'\'] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-cyan-600"></div></label>
+       </div>
+       <div class="flex items-center justify-between">
+        <div>
+         <p class="text-sm font-medium">Alertas Automáticas</p>
+         <p class="text-xs text-slate-400">Notificar eventos detectados</p>
+        </div>
+        <label class="relative inline-flex items-center cursor-pointer"><input type="checkbox" class="sr-only peer" checked><div class="w-10 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[\'\'] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-cyan-600"></div></label>
+       </div>
+       <div>
+        <label class="text-xs text-slate-400 block mb-1">Umbral de Confianza IA (%)</label>
+        <input type="range" min="50" max="99" value="75" class="w-full accent-cyan-500">
+        <div class="flex justify-between text-xs text-slate-500 mt-1"><span>50%</span><span>75%</span><span>99%</span></div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+  </main>
+ </div>
+ </div><!-- Modal Cámara -->
+ <div id="modal-camera" class="fixed inset-0 bg-black/60 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+  <div class="bg-slate-900 border border-cyan-500/30 rounded-xl w-full max-w-xl p-6">
+   <div class="flex items-center justify-between mb-4">
+    <h3 class="text-lg font-bold">Capturar Foto Biométrica</h3><button onclick="closeCamera()" class="p-2 hover:bg-slate-800 rounded transition"><i data-lucide="x" class="w-5 h-5"></i></button>
+   </div>
+   <div class="relative w-full aspect-video bg-black rounded-lg mb-3 overflow-hidden">
+    <video id="camera-video" class="absolute inset-0 w-full h-full object-cover" playsinline autoplay muted></video>
+    <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+     <div class="w-44 h-60 border-2 border-dashed border-cyan-400/80 rounded-[100%]" style="box-shadow:0 0 16px rgba(0,217,255,0.35)"></div>
+    </div>
+    <div class="absolute top-3 left-0 right-0 flex justify-center pointer-events-none">
+     <span class="px-3 py-1 bg-slate-900/80 text-xs font-mono text-cyan-300 rounded-full border border-cyan-500/30">Centra tu rostro en el óvalo</span>
+    </div>
+    <div id="camera-ia-status" class="absolute bottom-3 left-0 right-0 flex justify-center">
+     <span class="px-3 py-1 bg-slate-900/80 text-xs font-mono text-slate-400 rounded-full">IA lista</span>
+    </div>
+   </div>
+   <p class="text-xs text-slate-500 text-center mb-3">Mantén el rostro recto y bien iluminado. La IA extraerá tu perfil biométrico.</p>
+   <div class="flex gap-2">
+    <button type="button" onclick="closeCamera()" class="flex-1 bg-slate-800 hover:bg-slate-700 text-slate-300 py-2.5 rounded-lg font-semibold transition">Cancelar</button>
+    <button type="button" onclick="capturePhoto()" id="btn-capture-photo" class="flex-1 bg-gradient-to-r from-pink-500 to-rose-600 text-white py-2.5 rounded-lg font-semibold hover:from-pink-600 hover:to-rose-700 transition flex items-center justify-center gap-2"><i data-lucide="scan-face" class="w-4 h-4"></i>Capturar y Extraer</button>
+   </div>
+  </div>
+ </div>
+ <script src="assets/tecnova-dashboard.js"></script>
+</body>
+</html>
